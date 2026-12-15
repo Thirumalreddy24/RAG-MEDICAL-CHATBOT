@@ -19,7 +19,14 @@ RUN apt-get update && apt-get install -y \
 COPY . .
 
 ## Install Python dependencies
-RUN pip install --no-cache-dir --default-timeout=1000 -e .
+RUN pip install --upgrade pip \
+ && n=0 \
+ && until pip install --no-cache-dir --default-timeout=120 --retries 5 -e .; do \
+      n=$((n+1)); \
+      if [ "$n" -ge 5 ]; then exit 1; fi; \
+      echo "pip failed, retry $n"; \
+      sleep 20; \
+    done
 
 ## Expose only flask port
 EXPOSE 5000
