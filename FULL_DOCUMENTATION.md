@@ -50,6 +50,8 @@ docker build -t jenkins-dind .
 
 ### 3. Run Jenkins Container
 
+Pick any free port on your PC. Replace `8080` on the left of `-p` with that port. The right side stays `8080` because Jenkins listens on 8080 inside the container.
+
 ```bash
 docker run -d ^
   --name jenkins-dind ^
@@ -60,6 +62,8 @@ docker run -d ^
   -v jenkins_home:/var/jenkins_home ^
   jenkins-dind
 ```
+
+Example for port 9090: `-p 9090:8080`, then open `http://localhost:9090`.
 
 > ✅ If successful, you’ll get a long alphanumeric container ID
 
@@ -78,7 +82,7 @@ docker exec jenkins-dind cat /var/jenkins_home/secrets/initialAdminPassword
 
 ### 5. Access Jenkins Dashboard
 
-- Open your browser and go to: [http://localhost:8080](http://localhost:8080)
+- Open your browser at `http://localhost:<port>`, using the port you chose on the left side of `-p`. The example command uses [http://localhost:8080](http://localhost:8080).
 
 ### 6. Install Python Inside Jenkins Container
 
@@ -194,8 +198,9 @@ git push origin main
 ```bash
 docker exec -u root -it jenkins-dind bash
 apt install -y
-curl -LO https://github.com/aquasecurity/trivy/releases/download/v0.62.1/trivy_0.62.1_Linux-64bit.deb
-dpkg -i trivy_0.62.1_Linux-64bit.deb
+rm -f trivy_0.62.1_Linux-64bit.deb
+curl -fLO https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_Linux-64bit.deb
+dpkg -i trivy_0.77.0_Linux-64bit.deb
 trivy --version
 exit
 ```
