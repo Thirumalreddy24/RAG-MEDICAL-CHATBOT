@@ -19,7 +19,7 @@ RUN apt-get update && apt-get install -y \
 COPY . .
 
 ## Install Python dependencies
-RUN pip install --no-cache-dir -e .
+RUN pip install --no-cache-dir --default-timeout=1000 -e .
 
 ## Expose only flask port
 EXPOSE 5000
